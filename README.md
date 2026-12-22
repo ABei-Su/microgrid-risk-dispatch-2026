@@ -20,7 +20,7 @@
 
 ## 环境与运行
 
-> **复现提示**　求解器会按字节核对归档文件。Git 检出时转换换行符可能导致 `Package integrity mismatch`。遇到该提示，请先比对原始归档与 `source_code/config/package_integrity.json`，保留校验步骤。
+> **完整性检查**　先运行 `python -m unittest discover -s tests`，用原始清单核对 35 个文件。若校验失败，请检查编辑器是否自动转换了换行符。不要重写校验值。
 
 实际验证环境：Python 3.12.14，NumPy 2.5.3，pandas 3.0.1，SciPy 1.18.1，openpyxl 3.1.5。求解使用SciPy内置HiGHS，单线程；openpyxl用于附件5结果表生成与校验。求解库版本记录见source_code/config/environment.json。
 
