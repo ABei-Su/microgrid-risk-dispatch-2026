@@ -1,6 +1,14 @@
-# 微网调度：Q2更新后的配套材料
+![Microgrid Dispatch · Q1 – Q4   /   CVaR 95%](.github/overview.svg)
 
-本包采用Q2最终风险权重、压力概率和释放系数，其余保留v5代码、参数和预测输入复现微网Q1—Q4调度。原论文不包含在压缩包中。`result/result1.xlsx`至`result4-3.xlsx`均以赛题附件5原模板为底稿，填入最终策略的购电、调整、充放电和紧急购电明细。
+# 微网调度与风险控制
+
+用冻结的预测数据比较日前购电、日内调整和储能策略。可先核对归档统计与 Q1，再决定是否运行全年回放。
+
+**[复现指南](reproduce_guide.md)　 · 　[结果表格](result/)　 · 　[验证报告](verification_report.md)**
+
+## 模型与数据
+
+本项目采用Q2最终风险权重、压力概率和释放系数，其余保留v5代码、参数和预测输入复现微网Q1—Q4调度。原论文不包含在压缩包中。`result/result1.xlsx`至`result4-3.xlsx`均以赛题附件5原模板为底稿，填入最终策略的购电、调整、充放电和紧急购电明细。
 
 | 问题 | 正式模型 | 主要实现 |
 | --- | --- | --- |
@@ -12,6 +20,8 @@
 
 ## 环境与运行
 
+> **复现提示**　求解器会按字节核对归档文件。Git 检出时转换换行符可能导致 `Package integrity mismatch`。遇到该提示，请先比对原始归档与 `source_code/config/package_integrity.json`，保留校验步骤。
+
 实际验证环境：Python 3.12.14，NumPy 2.5.3，pandas 3.0.1，SciPy 1.18.1，openpyxl 3.1.5。求解使用SciPy内置HiGHS，单线程；openpyxl用于附件5结果表生成与校验。求解库版本记录见source_code/config/environment.json。
 
 ```shell
@@ -19,8 +29,16 @@ python -m venv .venv
 # Windows: .venv\Scripts\activate
 # macOS/Linux: source .venv/bin/activate
 python -m pip install -r requirements.txt
-python run_final_model.py
 ```
+
+环境准备好后，按目标选择一条命令。
+
+| 目标 | 在仓库根目录运行 |
+| --- | --- |
+| 核对归档统计、Bootstrap 和 Q1 | `python run_final_model.py --verify-only` |
+| 执行完整回放 | `python run_final_model.py` |
+
+[根目录入口](run_final_model.py)会转交给[实际求解入口](source_code/optimization_v5/run_final_model.py)。
 
 默认命令执行Q1典型日求解，以及Q2、Q3、Q4日前/日内各5种子334天回放。它读取包内冻结预测CSV，**不重新训练预测模型**。完整运行时间随CPU与求解器而变化，应预留较长时间；按块输出进度并支持相同包指纹下继续运行。快速核对可用`python run_final_model.py --verify-only`，该模式重算归档统计及Bootstrap并求解Q1，不能称为全年重新求解。
 

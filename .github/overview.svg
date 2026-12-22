@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 232" role="img" aria-label="Microgrid Dispatch">
+<title>Microgrid Dispatch</title>
+<style>:root{--bg:#0c1928;--ink:#f5f8fc;--accent:#FBC75A}
+.bg,.face{fill:var(--bg,#0c1928)} .accent,.solid{fill:var(--accent,#FBC75A)} .line{stroke:var(--accent,#FBC75A)} .title{fill:var(--ink,#f5f8fc)}</style>
+<defs><pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" class="accent" opacity=".23"/></pattern></defs>
+<rect width="1100" height="232" rx="20" class="bg"/>
+<rect x="610" y="12" width="472" height="208" fill="url(#grid)"/>
+<g font-family="Arial, sans-serif"><rect x="49" y="43" width="26" height="4" class="accent"/>
+<text x="90" y="51" class="accent" font-size="16" font-weight="bold" letter-spacing="3">ENERGY SYSTEMS</text>
+<text x="46" y="135" class="title" font-weight="bold" font-size="58" letter-spacing="-2">Microgrid Dispatch</text>
+<text x="50" y="188" class="accent" font-family="Consolas,monospace" font-size="21" letter-spacing="1.5">Q1 – Q4   /   CVaR 95%</text></g>
+<g transform="translate(847 116)" fill="none" class="line" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"><path d="M-166 14H-98L-67 -17H-34M35 -17H78L105 10H159M0 42V72H-127" stroke-dasharray="5 7"/><rect x="-35" y="-49" width="70" height="92" rx="6"/><path d="M-11 -59H11M8 -32L-15 0H3L-6 28L17 -6H0Z" /><circle cx="-126" cy="-32" r="18" /><rect x="98" y="-57" width="59" height="36" rx="6"/><path d="M111 -39H143M127 -53V-25" /><circle cx="159" cy="10" r="6" class="solid"/><circle cx="-127" cy="72" r="6" class="solid"/></g></svg>
